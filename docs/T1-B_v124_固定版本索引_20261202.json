@@ -1,0 +1,72 @@
+{
+  "tool": "T1-B v124 fixed-version index",
+  "generated_at_bj": "2026-12-02 00:1x+08:00",
+  "generated_at_utc": "2026-12-01T16:1xZ",
+  "generation": "v124",
+  "baseline_commit": "99e572f49f969d6727236bc1e112b48b97c0437d",
+  "shared_repo": "ritajin-tech/SMCN_ERP-T1B-audit-shared",
+  "branch": "main",
+  "url_change": "NONE",
+  "history_rewrite": "NONE",
+  "baseline_published_files": [
+    {
+      "path": "docs/T1-B_v123_系统大局梳理_第45代真承接_20261123.md",
+      "sha256": "96d9c0e46a15291e39d166ccde9adbbc6c174127666b47c4cca55eff5766453a",
+      "commit": "99e572f49f969d6727236bc1e112b48b97c0437d"
+    },
+    {
+      "path": "docs/T1-B_v123_表AB_要求Tom系统大局还复_可就地编辑_20261123.md",
+      "sha256": "ad464ed5c9d7ab200f012616a0b423c50d51f44631508c2a90e1cc3d06f34fbf",
+      "commit": "99e572f49f969d6727236bc1e112b48b97c0437d"
+    },
+    {
+      "path": "docs/T1-B_v123_闸门结论摘要_20261123.md",
+      "sha256": "ead2da1e86f25040132f315ff4747a1a7959074753373ed3afec760cec1ccbfd",
+      "commit": "99e572f49f969d6727236bc1e112b48b97c0437d"
+    }
+  ],
+  "v124_publish_files": [
+    {
+      "source": "outputs/T1-B_v124_系统大局梳理_第46代真承接_20261202.md",
+      "target": "docs/T1-B_v124_系统大局梳理_第46代真承接_20261202.md",
+      "sha256": "96f1a60165e91aa7070dceb2c268b23845e0ce978a362a5f1cea55e54150f0a8"
+    },
+    {
+      "source": "outputs/T1-B_v124_表AC_要求Tom系统大局还复_可就地编辑_20261202.md",
+      "target": "docs/T1-B_v124_表AC_要求Tom系统大局还复_可就地编辑_20261202.md",
+      "sha256": "836296851de6951f633ff7d2795f8823fe71442b27f68fe76866c84838588768"
+    },
+    {
+      "source": "outputs/T1-B_v124_闸门结论摘要_20261202.md",
+      "target": "docs/T1-B_v124_闸门结论摘要_20261202.md",
+      "sha256": "21472ca81978294c6309999be5638a0b00e659168a300334606e0498e3087901"
+    },
+    {
+      "source": "outputs/T1-B_v124_固定版本索引_20261202.json",
+      "target": "docs/T1-B_v124_固定版本索引_20261202.json",
+      "sha256": "SELF_REFERENCE_EXCLUDED"
+    }
+  ],
+  "controlled_local_evidence_not_published": [
+    {
+      "path": "outputs/T1-B_v124_闸门核查_20261202.json",
+      "reason": "含失败实例逐条登记与内部探针明细，仅本地受控留痕"
+    },
+    {
+      "path": "_tmp/gate_external_20261202_v124.json",
+      "reason": "外部注入含邮件辨伪与授权原文摘要，仅本地受控留痕"
+    }
+  ],
+  "redlines": {
+    "link_change": false,
+    "new_deployment": false,
+    "delete_deployment": false,
+    "history_rewrite": false,
+    "column_width_change": false,
+    "verbatim_public_transcript": false
+  },
+  "verification": {
+    "method": "sha256sum逐文件比对 + 双硬闸0命中 + 本地与远端HEAD双读",
+    "status": "PENDING_PUBLISH_RECEIPT"
+  }
+}
