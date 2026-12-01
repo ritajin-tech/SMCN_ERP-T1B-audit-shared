@@ -1,0 +1,187 @@
+{
+  "scenarios": 30,
+  "passed": 30,
+  "failed": 0,
+  "results": [
+    {
+      "n": 1,
+      "name": "默认停在日历视图且31天格子渲染",
+      "ok": true,
+      "detail": "cells=32"
+    },
+    {
+      "n": 2,
+      "name": "点日期→右栏选中日期与明细同步",
+      "ok": true,
+      "detail": "选中日期 · 12月4日 · 周五"
+    },
+    {
+      "n": 3,
+      "name": "满8h日=实心点full态",
+      "ok": true,
+      "detail": "cell"
+    },
+    {
+      "n": 4,
+      "name": "少填日=空心圈short态(2日6h)",
+      "ok": true,
+      "detail": "cell selected / 6 / 8 hSAP　4hSAP LAB 方案评审内部　2h周例会还差 2 h"
+    },
+    {
+      "n": 5,
+      "name": "漏填日=浅红底missing(4日0h)",
+      "ok": true,
+      "detail": "cell missing"
+    },
+    {
+      "n": 6,
+      "name": "请假日=leave态(9日)",
+      "ok": true,
+      "detail": "cell leave"
+    },
+    {
+      "n": 7,
+      "name": "周末=out灰格(5日周六)",
+      "ok": true,
+      "detail": "cell out"
+    },
+    {
+      "n": 8,
+      "name": "只看漏填→非缺口日淡化、漏填日突出",
+      "ok": true,
+      "detail": "full=cell filtered missing=cell missing"
+    },
+    {
+      "n": 9,
+      "name": "状态筛选漏填→满格日被过滤",
+      "ok": true,
+      "detail": "cell filtered"
+    },
+    {
+      "n": 10,
+      "name": "按周切换→只显示一周多格",
+      "ok": true,
+      "detail": "visible=5"
+    },
+    {
+      "n": 11,
+      "name": "搜索框按项目名过滤",
+      "ok": true,
+      "detail": "d1=cell d3=cell filtered"
+    },
+    {
+      "n": 12,
+      "name": "右栏选中日显示已有明细行",
+      "ok": true,
+      "detail": "8 / 8 hSAP 8hSAP CANTEEN STAGE 舞台设计"
+    },
+    {
+      "n": 13,
+      "name": "提交工时→选中日缺口减少",
+      "ok": true,
+      "detail": "32h->30h"
+    },
+    {
+      "n": 14,
+      "name": "空工时提交→不写入",
+      "ok": true,
+      "detail": "unchanged=true"
+    },
+    {
+      "n": 15,
+      "name": "负工时提交→不写入",
+      "ok": true,
+      "detail": "32 h->32 h"
+    },
+    {
+      "n": 16,
+      "name": "小数工时0.5h可提交",
+      "ok": true,
+      "detail": "0.5 / 8 hSAP 0.5h快速填报还差 7.5 h"
+    },
+    {
+      "n": 17,
+      "name": "一键补齐选中漏填日→补到8h",
+      "ok": true,
+      "detail": "cell selected / 8 / 8 h内部 8h一键补齐"
+    },
+    {
+      "n": 18,
+      "name": "已满8h日点补齐→不重复加",
+      "ok": true,
+      "detail": "32 h->32 h"
+    },
+    {
+      "n": 19,
+      "name": "切到按项目横填tab→显示表格",
+      "ok": true,
+      "detail": "inputs=66"
+    },
+    {
+      "n": 20,
+      "name": "横填表格=3项目行",
+      "ok": true,
+      "detail": "rows=3"
+    },
+    {
+      "n": 21,
+      "name": "横填格子输入→行合计更新",
+      "ok": true,
+      "detail": "82h->85h"
+    },
+    {
+      "n": 22,
+      "name": "同一项目多天不同小时",
+      "ok": true,
+      "detail": "day4=2 day7=5"
+    },
+    {
+      "n": 23,
+      "name": "横填清空格子→工时归零",
+      "ok": true,
+      "detail": "cleared"
+    },
+    {
+      "n": 24,
+      "name": "横填改动→切回日历数据同步",
+      "ok": true,
+      "detail": "day4=cell"
+    },
+    {
+      "n": 25,
+      "name": "横填改动→右栏缺口同步",
+      "ok": true,
+      "detail": "32h->28h"
+    },
+    {
+      "n": 26,
+      "name": "切到批量补齐tab→显示缺口列表",
+      "ok": true,
+      "detail": "rows=6 / 本月 6 天待补 · 一次补齐"
+    },
+    {
+      "n": 27,
+      "name": "批量列表=漏填+少填日(无请假周末)",
+      "ok": true,
+      "detail": "本月 6 天待补 · 一次补齐"
+    },
+    {
+      "n": 28,
+      "name": "批量单行补齐→该日补到设定值",
+      "ok": true,
+      "detail": "32h->30h"
+    },
+    {
+      "n": 29,
+      "name": "批量全部一键补齐→缺口归零",
+      "ok": true,
+      "detail": "monthGap=0 h"
+    },
+    {
+      "n": 30,
+      "name": "补齐后切回日历→全满且缺口0",
+      "ok": true,
+      "detail": "remaining=0 gap=0 h"
+    }
+  ]
+}

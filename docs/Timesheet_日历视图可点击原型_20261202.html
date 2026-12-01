@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timesheet 三种填报方式原型 · Space Matrix VI</title>
+<style>
+:root{
+  --red:#B31E3E;
+  --red-dark:#8A142E;
+  --red-50:#FCEBEB;
+  --text:#1E1E1E;
+  --muted:#6B6B6B;
+  --faint:#9B9B9B;
+  --line:#E6E6E6;
+  --bg:#FAFAFA;
+  --surface:#FFFFFF;
+  --soft:#F4F5F7;
+  --radius:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Montserrat","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--text);background:var(--bg);font-size:13px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.app{max-width:1440px;margin:0 auto;padding:0 20px 32px}
+
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  min-height:64px;border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:28px;height:28px;background:var(--red);border-radius:3px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:500;line-height:1}
+.wordmark{font-size:11px;font-weight:500;line-height:1.05;letter-spacing:.6px}
+.sep{width:1px;height:28px;background:var(--line)}
+.app-title{font-size:15px;font-weight:500;color:var(--red);letter-spacing:.5px}
+.app-sub{font-size:11px;color:var(--faint)}
+.head-right{display:flex;align-items:center;gap:18px;font-size:12px;color:var(--muted)}
+.gap-pill{border:1px solid var(--line);border-radius:var(--radius);padding:5px 11px;color:var(--red);font-weight:500}
+
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-top:14px}
+.tab{padding:11px 20px;font-size:12px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--red);border-bottom-color:var(--red);font-weight:500}
+.tab .en{display:block;font-size:9px;color:var(--faint);letter-spacing:.4px}
+
+.layout{display:grid;grid-template-columns:18% minmax(0,1fr) 17%;gap:12px;margin-top:16px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.panel-title{font-size:14px;font-weight:500;margin-bottom:4px}
+.panel-sub{font-size:11px;color:var(--faint);margin-bottom:16px}
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.link-red{font-size:11px;color:var(--red);cursor:pointer}
+.label{font-size:11px;color:var(--muted);margin:14px 0 6px}
+.label:first-child{margin-top:0}
+.label-en{color:var(--faint);font-weight:400}
+.input{width:100%;border:1px solid var(--line);border-radius:5px;padding:8px 10px;font:inherit;font-size:12px;background:#fff;color:var(--text);outline:none}
+.input:focus{border-color:var(--red)}
+.input.red{border-color:var(--red)}
+.filter-list{margin-top:4px}
+.filter-item{display:flex;align-items:center;font-size:12px;padding:5px 0;cursor:pointer;color:var(--text)}
+.filter-item input{margin-right:8px;accent-color:var(--red)}
+.filter-item .count{margin-left:auto;color:var(--faint);font-size:11px}
+.note{font-size:11px;color:var(--faint);line-height:1.7;margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+
+.cal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.cal-tools{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--muted)}
+.cal-tools label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.cal-tools input{accent-color:var(--red)}
+select.input{width:auto;padding:5px 8px}
+.weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:16px 0 5px}
+.weekdays span{font-size:11px;color:var(--faint);text-align:center}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cell{
+  position:relative;min-height:74px;border:1px solid var(--line);border-radius:6px;
+  padding:8px;cursor:pointer;background:#fff;display:flex;flex-direction:column;
+  justify-content:space-between;transition:border-color .12s,background .12s;
+}
+.cell:hover{border-color:var(--red)}
+.cell.selected{border:1.5px solid var(--red);background:#FFF9FA}
+.cell.out{background:var(--soft);border-color:transparent;cursor:default;color:var(--faint)}
+.cell.out:hover{border-color:transparent}
+.cell.leave{background:var(--soft)}
+.cell.missing{background:var(--red-50)}
+.cell.filtered{opacity:.28}
+.cell .d{font-size:12px;color:var(--muted)}
+.cell.selected .d{color:var(--red);font-weight:500}
+.cell .h{font-size:15px;font-weight:500;color:var(--red)}
+.cell .h.zero{font-size:12px}
+.cell .tag{font-size:11px;color:var(--red)}
+.cell .tag.leave-t{color:var(--faint)}
+.cell .dot{position:absolute;right:9px;bottom:9px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.cell .ring{position:absolute;right:9px;bottom:9px;width:6px;height:6px;border-radius:50%;border:1px solid var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:11px;color:var(--muted)}
+.legend i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:5px}
+.legend i.ring{border:1px solid var(--red);background:transparent}
+.legend b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px;font-weight:400}
+
+.section-num{font-size:11px;color:var(--faint);margin-top:14px}
+.section-num:first-of-type{margin-top:0}
+.metric{font-size:28px;font-weight:500;color:var(--red);line-height:1.15}
+.metric-sub{font-size:11px;color:var(--faint);margin-bottom:8px}
+.kv{font-size:12px;color:var(--muted);line-height:1.9}
+.kv b{color:var(--text);font-weight:500}
+.kv .r{color:var(--red);font-weight:500}
+.btn{width:100%;background:var(--red);color:#fff;border:none;border-radius:5px;padding:10px;font:inherit;font-size:12px;font-weight:500;cursor:pointer;margin-top:10px}
+.btn:hover{background:var(--red-dark)}
+.btn:disabled{background:#CCC;cursor:default}
+.btn-ghost{background:#fff;color:var(--red);border:1px solid var(--red);margin-top:8px}
+
+.hint{font-size:11px;color:var(--faint);margin-top:10px;line-height:1.7;border-top:1px solid var(--line);padding-top:10px}
+.scrollx{overflow-x:auto}
+.mt,.bt{width:100%;border-collapse:collapse;font-size:11px;margin-top:12px}
+.mt th,.mt td,.bt th,.bt td{border:1px solid var(--line);padding:5px 6px;text-align:center;white-space:nowrap}
+.mt th,.bt th{background:var(--soft);color:var(--muted);font-weight:500}
+.mt .projcol{text-align:left;position:sticky;left:0;background:#fff;z-index:1}
+.mt th.projcol{background:var(--soft)}
+.mt .sumcol{background:#FCFAFA;color:var(--red);font-weight:500}
+.cellin{width:46px;border:1px solid transparent;background:transparent;text-align:center;font:inherit;font-size:11px;padding:4px 3px;border-radius:3px;color:var(--text)}
+.cellin:hover{border-color:var(--line)}
+.cellin:focus{border-color:var(--red);outline:none;background:#fff}
+.cellin.filled{color:var(--red);font-weight:500}
+.mini{border:1px solid var(--line);border-radius:4px;padding:4px 6px;font:inherit;font-size:11px;background:#fff;color:var(--text)}
+.mini:focus{border-color:var(--red);outline:none}
+.batchh{width:58px;text-align:center}
+.batch-ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:12px}
+.btn-sm{background:var(--red);color:#fff;border:none;border-radius:4px;padding:5px 11px;font:inherit;font-size:11px;cursor:pointer}
+.btn-sm:hover{background:var(--red-dark)}
+.r{color:var(--red);font-weight:500}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--red);color:#fff;padding:10px 18px;border-radius:6px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .18s}
+.toast.show{opacity:1}
+.foot{margin-top:16px;font-size:11px;color:var(--faint);line-height:1.8}
+
+@media(max-width:1100px){
+  .layout{grid-template-columns:1fr}
+  .panel{padding:14px}
+  .cell{min-height:62px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="mark">A</div>
+      <div class="wordmark">SPACE<br>MATRIX</div>
+      <div class="sep"></div>
+      <div>
+        <div class="app-title">TIMESHEET</div>
+        <div class="app-sub">工时填报 · 三种方式自由切换</div>
+      </div>
+    </div>
+    <div class="head-right">
+      <span class="gap-pill" id="headGap">待补 0h</span>
+      <span>rita.jin@spacematrix.com</span>
+      <span>更新于 12/02</span>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <div class="tab active" data-mode="calendar">按日历填<span class="en">BY DAY</span></div>
+    <div class="tab" data-mode="matrix">按项目横填<span class="en">BY PROJECT</span></div>
+    <div class="tab" data-mode="batch">批量补齐缺口<span class="en">BATCH FILL</span></div>
+  </div>
+
+  <div class="layout">
+    <aside class="panel">
+      <div class="row-between">
+        <div class="panel-title">筛选条件</div>
+        <span class="link-red" id="resetBtn">重置</span>
+      </div>
+      <div class="panel-sub">Filter · 作用于日历与批量</div>
+
+      <div class="label">项目 / 编号</div>
+      <input class="input red" id="searchBox" placeholder="搜索项目或编号" value="">
+
+      <div class="label">状态 <span class="label-en">Status</span></div>
+      <div class="filter-list" id="statusFilters">
+        <label class="filter-item"><input type="radio" name="status" value="all" checked>全部<span class="count" id="cntAll">0</span></label>
+        <label class="filter-item"><input type="radio" name="status" value="full">已满 8h<span class="count" id="cntFull">0</span></label>
+        <label class="filter-item"><input type="radio" name="status" value="short">少填<span class="count" id="cntShort">0</span></label>
+        <label class="filter-item"><input type="radio" name="status" value="missing">漏填<span class="count" id="cntMissing">0</span></label>
+        <label class="filter-item"><input type="radio" name="status" value="leave">请假<span class="count" id="cntLeave">0</span></label>
+      </div>
+
+      <div class="label">项目 <span class="label-en">Project</span></div>
+      <div class="filter-list" id="projectFilters">
+        <label class="filter-item"><input type="checkbox" value="SAP" checked>SAP 思爱普</label>
+        <label class="filter-item"><input type="checkbox" value="SIP" checked>SIP 苏州工业园</label>
+        <label class="filter-item"><input type="checkbox" value="内部" checked>内部会议</label>
+      </div>
+
+      <div class="note">本月口径：工作日 8h。请假与周末不计缺口。三种方式改的是同一份数据，切到哪一栏都同步。示意数据，不写生产。</div>
+    </aside>
+
+    <main class="panel">
+      <!-- ===== 方式一：日历填 ===== -->
+      <div id="view-calendar">
+        <div class="cal-head">
+          <div>
+            <div class="panel-title">工时日历</div>
+            <div class="panel-sub" id="calSub">12月 · 20 个工作日</div>
+          </div>
+          <div class="cal-tools">
+            <label><input type="checkbox" id="onlyGap">只看漏填</label>
+            <select class="input" id="viewMode">
+              <option value="month">按月</option>
+              <option value="week">按周</option>
+            </select>
+          </div>
+        </div>
+        <div class="weekdays"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+        <div class="grid" id="calendar"></div>
+        <div class="legend">
+          <span><i></i>满 8h</span>
+          <span><i class="ring"></i>少填</span>
+          <span><b style="background:#FCEBEB;border:1px solid #F09595"></b>漏填</span>
+          <span><b style="background:#F4F5F7;border:1px solid #E6E6E6"></b>请假 / 周末</span>
+        </div>
+        <div class="hint">点某天 → 右栏看完整填报并直接填。适合"按天想"的时候。</div>
+      </div>
+
+      <!-- ===== 方式二：项目横填 ===== -->
+      <div id="view-matrix" style="display:none">
+        <div class="cal-head">
+          <div>
+            <div class="panel-title">按项目横填</div>
+            <div class="panel-sub" id="matrixSub">像表格一样，直接在格子里填小时</div>
+          </div>
+          <div class="cal-tools"><span id="matrixTotal">总计 0 h</span></div>
+        </div>
+        <div class="hint" style="border-top:none;padding-top:0;margin-top:0">一行 = 一个项目编号，横向 = 整月工作日。同一项目想填很多天不同小时，就在这一行往右填多个格子。改完自动存，切到日历同步生效。</div>
+        <div class="scrollx"><div id="matrixWrap"></div></div>
+      </div>
+
+      <!-- ===== 方式三：批量补齐 ===== -->
+      <div id="view-batch" style="display:none">
+        <div class="cal-head">
+          <div>
+            <div class="panel-title">批量补齐缺口</div>
+            <div class="panel-sub" id="batchSub">本月所有漏填 / 少填，一次补齐</div>
+          </div>
+        </div>
+        <div class="batch-ctrl">
+          <span>统一补齐到</span>
+          <input id="batchTarget" class="mini" type="number" value="8" min="0" max="24"> <span>h，使用项目</span>
+          <select id="batchProj" class="mini">
+            <option value="SAP">SAP 思爱普</option>
+            <option value="SIP">SIP 苏州工业园</option>
+            <option value="内部" selected>内部会议</option>
+          </select>
+          <button class="btn-sm" id="batchAll">全部一键补齐</button>
+        </div>
+        <div class="hint" style="border-top:none;padding-top:0">每行可单独改"补几小时"和项目；点"全部一键补齐"按上方统一设置填满所有缺口。请假与周末不在列表里。</div>
+        <div class="scrollx"><div id="batchWrap"></div></div>
+      </div>
+    </main>
+
+    <aside class="panel">
+      <div class="panel-title">填报汇总</div>
+      <div class="panel-sub">Summary · 实时</div>
+
+      <div class="section-num">01</div>
+      <div style="font-size:12px;font-weight:500">本月缺口</div>
+      <div class="metric" id="monthGap">0 h</div>
+      <div class="metric-sub" id="weekGap">本周还差 0 h</div>
+
+      <div class="section-num">02</div>
+      <div style="font-size:12px;font-weight:500" id="selTitle">选中日期</div>
+      <div class="kv" id="selDetail"></div>
+
+      <div class="section-num">03</div>
+      <div style="font-size:12px;font-weight:500;margin-bottom:8px">快速填报 · 选中日</div>
+      <select class="input" id="projectSel" style="margin-bottom:8px">
+        <option value="SAP">SAP 思爱普</option>
+        <option value="SIP">SIP 苏州工业园</option>
+        <option value="内部">内部会议</option>
+      </select>
+      <input class="input" id="hourInput" placeholder="工时，如 2" style="margin-bottom:8px">
+      <input class="input" id="noteInput" placeholder="工作内容（可选）">
+      <button class="btn" id="submitBtn">提交工时</button>
+      <button class="btn btn-ghost" id="fillGapBtn">一键补齐选中日</button>
+    </aside>
+  </div>
+
+  <div class="foot">
+    原型说明：本页为纯前端交互演示，所有数据为示意，刷新即还原；不连接任何线上系统、不写入生产数据、不改变任何部署链接。
+    视觉依据：Matrix Red #B31E3E、Montserrat 字体（来自 VI_BRAND_SPEC.md 官方源码实证）。
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var YEAR=2026, MONTH=12, DAYS=31, TARGET=8;
+  var PROJECTS=[['SAP','SAP 思爱普'],['SIP','SIP 苏州工业园'],['内部','内部会议']];
+  var seedEntries={
+    1:[['SAP',8,'SAP CANTEEN STAGE 舞台设计']],
+    2:[['SAP',4,'SAP LAB 方案评审'],['内部',2,'周例会']],
+    3:[['SIP',8,'苏州工业园现场踏勘']],
+    7:[['SAP',8,'SAP 中国研究院设计']],
+    8:[['SIP',8,'方案深化']],
+    10:[['SAP',8,'客户汇报']],
+    11:[['内部',4,'内部培训']],
+    14:[['SIP',8,'施工图']],
+    15:[['SIP',8,'施工图']],
+    16:[['SAP',8,'样品确认']],
+    17:[['SAP',8,'接口会议']],
+    18:[['SIP',8,'现场服务']],
+    21:[['SAP',8,'设计评审']],
+    22:[['SAP',8,'设计评审']],
+    23:[['SIP',8,'材料样板']],
+    25:[['SAP',8,'交付整理']],
+    28:[['内部',8,'年度复盘']],
+    29:[['SAP',8,'季度规划']],
+    30:[['SAP',6,'客户沟通']]
+  };
+  var seedLeave={9:true};
+  var dayData={};
+  for(var d=1;d<=DAYS;d++){
+    dayData[d]={leave:!!seedLeave[d],rows:(seedEntries[d]||[]).map(function(e){return {p:e[0],h:e[1],n:e[2]};})};
+  }
+
+  var selected=2;
+  var mode='calendar';
+  var firstWeekday=(new Date(YEAR,MONTH-1,1).getDay()+6)%7;
+
+  function isWeekend(d){var w=new Date(YEAR,MONTH-1,d).getDay();return w===0||w===6;}
+  function dayHours(d){
+    if(dayData[d].leave)return null;
+    var s=0;dayData[d].rows.forEach(function(r){s+=r.h;});return s;
+  }
+  function status(d){
+    if(dayData[d].leave)return 'leave';
+    if(isWeekend(d))return 'out';
+    var h=dayHours(d)||0;
+    if(h>=TARGET)return 'full';
+    if(h>0)return 'short';
+    return 'missing';
+  }
+  function projHours(d,p){var s=0;dayData[d].rows.forEach(function(r){if(r.p===p)s+=r.h;});return s;}
+  function setProjHours(d,p,h){
+    h=Math.max(0,Math.round(h*10)/10);
+    dayData[d].rows=dayData[d].rows.filter(function(r){return r.p!==p;});
+    if(h>0)dayData[d].rows.push({p:p,h:h,n:'项目横填'});
+  }
+  function addHours(d,p,h,note){
+    if(!h||h<=0)return;
+    dayData[d].rows.push({p:p,h:Math.round(h*10)/10,n:note||'快速填报'});
+  }
+  function gaps(){
+    var a=[];
+    for(var d=1;d<=DAYS;d++){
+      var s=status(d);
+      if(s==='missing'||s==='short'){
+        var cur=dayHours(d)||0;
+        a.push({d:d,cur:cur,need:Math.round((TARGET-cur)*10)/10});
+      }
+    }
+    return a;
+  }
+  function workdays(){
+    var a=[];
+    for(var d=1;d<=DAYS;d++){if(!isWeekend(d)&&!dayData[d].leave)a.push(d);}
+    return a;
+  }
+  function fmtW(d){return ['周日','周一','周二','周三','周四','周五','周六'][new Date(YEAR,MONTH-1,d).getDay()];}
+  function fmtDate(d){return MONTH+'月'+d+'日 · '+fmtW(d);}
+  function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+
+  function selectedStatus(){return document.querySelector('input[name=status]:checked').value;}
+  function selectedProjects(){
+    var out=[];
+    document.querySelectorAll('#projectFilters input:checked').forEach(function(i){out.push(i.value);});
+    return out;
+  }
+  function matchFilters(d){
+    var st=selectedStatus(),s=status(d),ok=true;
+    if(st!=='all'&&st!==s)ok=false;
+    if(document.getElementById('onlyGap').checked&&!(s==='missing'||s==='short'))ok=false;
+    var q=document.getElementById('searchBox').value.trim().toLowerCase();
+    if(q){
+      var hit=dayData[d].rows.some(function(r){return (r.p+r.n).toLowerCase().indexOf(q)>=0;});
+      if(!hit)ok=false;
+    }
+    var ps=selectedProjects();
+    var allP=document.querySelectorAll('#projectFilters input').length;
+    if(ps.length && ps.length<allP && dayData[d].rows.length){
+      var hitP=dayData[d].rows.some(function(r){return ps.indexOf(r.p)>=0;});
+      if(!hitP)ok=false;
+    }
+    return ok;
+  }
+
+  function renderCalendar(){
+    var grid=document.getElementById('calendar');
+    var week=document.getElementById('viewMode').value==='week';
+    var start=1,end=DAYS;
+    if(week){start=Math.max(1,selected-3);end=Math.min(DAYS,start+6);start=Math.max(1,end-6);}
+    var lead=week?((new Date(YEAR,MONTH-1,start).getDay()+6)%7):firstWeekday;
+    grid.className='grid'+(week?' week':'');
+    var html='';
+    for(var i=0;i<lead;i++)html+='<div class="cell out"></div>';
+    for(var dd=start;dd<=end;dd++){
+      var st=status(dd),v=dayHours(dd);
+      var cls='cell';
+      if(dd===selected)cls+=' selected';
+      if(st==='out')cls+=' out';
+      if(st==='leave')cls+=' leave';
+      if(st==='missing'&&!isWeekend(dd))cls+=' missing';
+      if(!matchFilters(dd))cls+=' filtered';
+      var body='';
+      if(st==='out'||st==='leave'||v===null){
+        body='<span class="tag '+(st==='leave'?'leave-t':'')+'">'+(st==='leave'?'请假':'')+'</span>';
+      }else{
+        body='<span class="h'+(v===0?' zero':'')+'">'+v+'h</span>';
+      }
+      var mark='';
+      if(st==='full')mark='<i class="dot"></i>';
+      else if(st==='short')mark='<i class="ring"></i>';
+      else if(st==='missing'&&!isWeekend(dd))mark='<span class="tag">漏</span>';
+      html+='<div class="'+cls+'" data-day="'+dd+'"><span class="d">'+dd+'</span>'+body+mark+'</div>';
+    }
+    grid.innerHTML=html;
+    grid.querySelectorAll('[data-day]').forEach(function(el){
+      el.addEventListener('click',function(){selected=parseInt(el.getAttribute('data-day'),10);renderAll();});
+    });
+  }
+
+  function renderMatrix(){
+    var wds=workdays();
+    var h='<table class="mt"><thead><tr><th class="projcol">项目 / 日期</th>';
+    wds.forEach(function(d){h+='<th>'+d+'</th>';});
+    h+='<th class="sumcol">合计</th></tr></thead><tbody>';
+    PROJECTS.forEach(function(pr,idx){
+      h+='<tr><td class="projcol">'+esc(pr[1])+'</td>';
+      wds.forEach(function(d){
+        var v=projHours(d,pr[0]);
+        h+='<td><input class="cellin'+(v>0?' filled':'')+'" type="number" min="0" max="24" step="0.5" value="'+(v||'')+'" data-d="'+d+'" data-p="'+pr[0]+'" placeholder="·"></td>';
+      });
+      var ps=0;wds.forEach(function(d){ps+=projHours(d,pr[0]);});
+      h+='<td class="sumcol" id="mt-sum-'+idx+'">'+Math.round(ps*10)/10+'h</td></tr>';
+    });
+    h+='</tbody></table>';
+    var wrap=document.getElementById('matrixWrap');
+    wrap.innerHTML=h;
+    wrap.querySelectorAll('.cellin').forEach(function(inp){
+      inp.addEventListener('change',function(){
+        var d=parseInt(this.getAttribute('data-d'),10),p=this.getAttribute('data-p');
+        var v=parseFloat(this.value)||0;
+        setProjHours(d,p,v);
+        this.classList.toggle('filled',v>0);
+        refreshNumbers();
+        PROJECTS.forEach(function(pr,idx){
+          var s=0;wds.forEach(function(dd){s+=projHours(dd,pr[0]);});
+          var el=document.getElementById('mt-sum-'+idx);
+          if(el)el.textContent=(Math.round(s*10)/10)+'h';
+        });
+        toast('已更新 '+p+' · '+MONTH+'/'+d+' = '+v+'h（仅本页演示）');
+      });
+    });
+    updateMatrixTotal();
+  }
+  function updateMatrixTotal(){
+    var wds=workdays(),sum=0;
+    wds.forEach(function(d){sum+=dayHours(d)||0;});
+    document.getElementById('matrixTotal').textContent='总计 '+(Math.round(sum*10)/10)+' h';
+  }
+
+  function renderBatch(){
+    var g=gaps();
+    var h='<table class="bt"><thead><tr><th>日期</th><th>星期</th><th>当前</th><th>需补</th><th>补几小时</th><th>项目</th><th></th></tr></thead><tbody>';
+    if(!g.length){
+      h+='<tr><td colspan="7" style="text-align:center;color:#9B9B9B;padding:24px">没有缺口，本月工作日已全部填满</td></tr>';
+    }
+    g.forEach(function(x){
+      var opts=PROJECTS.map(function(p){return '<option value="'+p[0]+'">'+p[1]+'</option>';}).join('');
+      h+='<tr data-day="'+x.d+'"><td>'+MONTH+'/'+x.d+'</td><td>'+fmtW(x.d)+'</td><td>'+x.cur+'h</td><td class="r">'+x.need+'h</td>'+
+         '<td><input class="mini batchh" type="number" value="'+x.need+'" min="0" max="24" data-d="'+x.d+'"></td>'+
+         '<td><select class="mini batchp" data-d="'+x.d+'">'+opts+'</select></td>'+
+         '<td><button class="btn-sm batchone" data-d="'+x.d+'">补齐</button></td></tr>';
+    });
+    h+='</tbody></table>';
+    var wrap=document.getElementById('batchWrap');
+    wrap.innerHTML=h;
+    wrap.querySelectorAll('.batchone').forEach(function(b){
+      b.addEventListener('click',function(){
+        var d=parseInt(this.getAttribute('data-d'),10);
+        var hh=parseFloat(wrap.querySelector('.batchh[data-d="'+d+'"]').value)||0;
+        var p=wrap.querySelector('.batchp[data-d="'+d+'"]').value;
+        var cur=dayHours(d)||0;
+        addHours(d,p,hh,'批量补齐');
+        renderAll();toast('已补齐 '+MONTH+'/'+d+' '+hh+'h（仅本页演示）');
+      });
+    });
+    var all=document.getElementById('batchAll');
+    all.onclick=function(){
+      var target=parseFloat(document.getElementById('batchTarget').value);
+      if(isNaN(target)||target<0){toast('补齐目标小时数不合法');return;}
+      var p=document.getElementById('batchProj').value;
+      var list=gaps(),n=0;
+      list.forEach(function(x){
+        var need=Math.round((target-x.cur)*10)/10;
+        if(need>0){addHours(x.d,p,need,'批量补齐');n++;}
+      });
+      renderAll();toast('已批量补齐 '+n+' 天缺口（仅本页演示）');
+    };
+    document.getElementById('batchSub').textContent='本月 '+g.length+' 天待补 · 一次补齐';
+  }
+
+  function renderSummary(){
+    var gapWeek=0,gapMonth=0;
+    for(var d=1;d<=DAYS;d++){
+      var s=status(d);
+      if(s==='missing'||s==='short')gapMonth+=TARGET-(dayHours(d)||0);
+    }
+    var wd=(new Date(YEAR,MONTH-1,selected).getDay()+6)%7;
+    var monday=selected-wd;
+    for(var k=monday;k<monday+7;k++){
+      if(k>=1&&k<=DAYS){
+        var s2=status(k);
+        if(s2==='missing'||s2==='short')gapWeek+=TARGET-(dayHours(k)||0);
+      }
+    }
+    gapMonth=Math.round(gapMonth*10)/10;gapWeek=Math.round(gapWeek*10)/10;
+    document.getElementById('monthGap').textContent=gapMonth+' h';
+    document.getElementById('weekGap').textContent='本周还差 '+gapWeek+' h';
+    document.getElementById('headGap').textContent='待补 '+gapMonth+'h';
+
+    document.getElementById('selTitle').textContent='选中日期 · '+fmtDate(selected);
+    var st=status(selected),v=dayHours(selected);
+    var lines=[];
+    lines.push('<div><span class="r">'+(v===null?'—':v+' / '+TARGET+' h')+'</span></div>');
+    if(dayData[selected].rows.length===0){
+      lines.push('<div style="color:#9B9B9B">暂无填报记录</div>');
+    }else{
+      dayData[selected].rows.forEach(function(r){
+        lines.push('<div>'+esc(r.p)+'　'+r.h+'h<br><span style="color:#9B9B9B">'+esc(r.n)+'</span></div>');
+      });
+    }
+    if(st==='missing')lines.push('<div class="r">还差 '+TARGET+' h</div>');
+    else if(st==='short')lines.push('<div class="r">还差 '+Math.round((TARGET-v)*10)/10+' h</div>');
+    document.getElementById('selDetail').innerHTML=lines.join('');
+  }
+
+  function renderCounts(){
+    var c={all:0,full:0,short:0,missing:0,leave:0};
+    for(var d=1;d<=DAYS;d++){
+      var s=status(d);if(s!=='out'){c.all++;c[s]++;}
+    }
+    document.getElementById('cntAll').textContent=c.all;
+    document.getElementById('cntFull').textContent=c.full;
+    document.getElementById('cntShort').textContent=c.short;
+    document.getElementById('cntMissing').textContent=c.missing;
+    document.getElementById('cntLeave').textContent=c.leave;
+  }
+  function updateCalSub(){
+    var full=0,done=0;
+    for(var d=1;d<=DAYS;d++){
+      var s=status(d);if(!isWeekend(d)&&s!=='leave'){full++;if(s==='full')done++;}
+    }
+    document.getElementById('calSub').textContent=MONTH+'月 · '+full+' 个工作日 · 已填 '+done+' 天';
+  }
+
+  function refreshNumbers(){renderSummary();renderCounts();updateCalSub();updateMatrixTotal();}
+  function renderAll(){renderCalendar();renderMatrix();renderBatch();renderSummary();renderCounts();updateCalSub();}
+
+  function toast(msg){
+    var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+    setTimeout(function(){t.classList.remove('show');},2200);
+  }
+
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      mode=this.getAttribute('data-mode');
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('active',x===t);});
+      document.getElementById('view-calendar').style.display=mode==='calendar'?'':'none';
+      document.getElementById('view-matrix').style.display=mode==='matrix'?'':'none';
+      document.getElementById('view-batch').style.display=mode==='batch'?'':'none';
+      renderAll();
+    });
+  });
+
+  document.getElementById('submitBtn').addEventListener('click',function(){
+    var h=parseFloat(document.getElementById('hourInput').value);
+    if(!h||h<=0){toast('请先填写工时');return;}
+    var proj=document.getElementById('projectSel').value;
+    var note=document.getElementById('noteInput').value||'快速填报';
+    addHours(selected,proj,h,note);
+    document.getElementById('hourInput').value='';
+    document.getElementById('noteInput').value='';
+    renderAll();toast('已填入 '+fmtDate(selected)+'：'+h+'h（仅本页演示，不写生产）');
+  });
+  document.getElementById('fillGapBtn').addEventListener('click',function(){
+    var s=status(selected);
+    if(s!=='missing'&&s!=='short'){toast('选中日不是漏填/少填');return;}
+    var need=Math.round((TARGET-(dayHours(selected)||0))*10)/10;
+    addHours(selected,'内部',need,'一键补齐');
+    renderAll();toast('已补齐 '+fmtDate(selected)+' '+need+'h（仅本页演示）');
+  });
+
+  document.getElementById('searchBox').addEventListener('input',renderCalendar);
+  document.getElementById('onlyGap').addEventListener('change',renderCalendar);
+  document.getElementById('viewMode').addEventListener('change',renderCalendar);
+  document.querySelectorAll('#statusFilters input,#projectFilters input').forEach(function(i){
+    i.addEventListener('change',renderCalendar);
+  });
+  document.getElementById('resetBtn').addEventListener('click',function(){
+    document.getElementById('searchBox').value='';
+    document.getElementById('onlyGap').checked=false;
+    document.getElementById('viewMode').value='month';
+    document.querySelector('input[name=status][value=all]').checked=true;
+    document.querySelectorAll('#projectFilters input').forEach(function(i){i.checked=true;});
+    renderAll();toast('筛选已重置');
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
