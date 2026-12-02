@@ -1,0 +1,383 @@
+{
+  "version": "V2 sandbox prototype",
+  "source": "C:/Users/rita.jin/WorkBuddy/SMCN_ERP/outputs/Timesheet_V2_Visual_Prototype_20261202.html",
+  "method": "real Microsoft Edge + CDP DOM assertions; mock backend only",
+  "inherits_v1_result": false,
+  "scenarios": 53,
+  "passed": 53,
+  "failed": 0,
+  "failed_detail": [],
+  "results": [
+    {
+      "n": 1,
+      "name": "月度概览四格位于三栏工作区之上",
+      "viewport": null,
+      "ok": true,
+      "detail": "overview.bottom=151 layout.top=217"
+    },
+    {
+      "n": 2,
+      "name": "桌面 1440：中间主区宽于左右、比例不僵化",
+      "viewport": null,
+      "ok": true,
+      "detail": "252 / 874 / 250"
+    },
+    {
+      "n": 3,
+      "name": "三栏使用 minmax 而非固定等宽",
+      "viewport": null,
+      "ok": true,
+      "detail": "minmax(210px, 18%) minmax(520px, 1fr) minmax(250px, 17%)"
+    },
+    {
+      "n": 4,
+      "name": "顶栏保持轻薄（高度≤70px）",
+      "viewport": null,
+      "ok": true,
+      "detail": "58px"
+    },
+    {
+      "n": 5,
+      "name": "无阴影无渐变（组件风格克制）",
+      "viewport": null,
+      "ok": true,
+      "detail": "violations=0 checked=41"
+    },
+    {
+      "n": 6,
+      "name": "官方 Logo 内嵌，品牌红仍为 Matrix Red #B31E3E",
+      "viewport": null,
+      "ok": true,
+      "detail": "logo=true tabColor=rgb(179, 30, 62)"
+    },
+    {
+      "n": 7,
+      "name": "字体栈沿用 Montserrat / PingFang SC",
+      "viewport": null,
+      "ok": true,
+      "detail": "Montserrat, \"PingFang SC\", \"Microsoft YaHei\", sans-serif"
+    },
+    {
+      "n": 8,
+      "name": "未选日期：右栏只显示摘要、不展开表单",
+      "viewport": null,
+      "ok": true,
+      "detail": "summary=block form=none"
+    },
+    {
+      "n": 9,
+      "name": "满额日：8h + 实心红点",
+      "viewport": null,
+      "ok": true,
+      "detail": "d1=cell dot=true"
+    },
+    {
+      "n": 10,
+      "name": "少填日：空心红圈 + 数字（2日6h）",
+      "viewport": null,
+      "ok": true,
+      "detail": "d2=cell today text=26h少填"
+    },
+    {
+      "n": 11,
+      "name": "漏填日：浅红底 + 0h + 漏填字样（4日）",
+      "viewport": null,
+      "ok": true,
+      "detail": "bg=rgb(252, 235, 235) text=40h漏填"
+    },
+    {
+      "n": 12,
+      "name": "请假日：灰底（9日）",
+      "viewport": null,
+      "ok": true,
+      "detail": "d9=cell leave"
+    },
+    {
+      "n": 13,
+      "name": "周末：灰底弱化的休字（5日周六）",
+      "viewport": null,
+      "ok": true,
+      "detail": "d5=cell out text=5休"
+    },
+    {
+      "n": 14,
+      "name": "当前日期与选中日期样式不同",
+      "viewport": null,
+      "ok": true,
+      "detail": "today=true selected=true"
+    },
+    {
+      "n": 15,
+      "name": "点日期：右栏立即切为当天表单并显示星期",
+      "viewport": null,
+      "ok": true,
+      "detail": "12月16日 · 周三"
+    },
+    {
+      "n": 16,
+      "name": "状态不只靠颜色：日期格同时有工时与文字",
+      "viewport": null,
+      "ok": true,
+      "detail": "4/4 redundant"
+    },
+    {
+      "n": 17,
+      "name": "只看漏填：漏填/少填保留，满额日淡化",
+      "viewport": null,
+      "ok": true,
+      "detail": "d4=cell miss d11=cell d1=cell dim"
+    },
+    {
+      "n": 18,
+      "name": "项目全选：无记录漏填日不被误过滤",
+      "viewport": null,
+      "ok": true,
+      "detail": "d4=cell miss d6=cell out"
+    },
+    {
+      "n": 19,
+      "name": "项目部分选中：有记录但不匹配日才淡化",
+      "viewport": null,
+      "ok": true,
+      "detail": "d1=cell dim d4=cell miss"
+    },
+    {
+      "n": 20,
+      "name": "状态筛选：漏填只留漏填日",
+      "viewport": null,
+      "ok": true,
+      "detail": "d4=cell miss d1=cell dim d2=cell today dim"
+    },
+    {
+      "n": 21,
+      "name": "搜索项目编号即时过滤",
+      "viewport": null,
+      "ok": true,
+      "detail": "d3=cell d1=cell dim"
+    },
+    {
+      "n": 22,
+      "name": "重置：恢复全部筛选与按月视图",
+      "viewport": null,
+      "ok": true,
+      "detail": "search= d1=cell"
+    },
+    {
+      "n": 23,
+      "name": "保存状态初值为已保存",
+      "viewport": null,
+      "ok": true,
+      "detail": "已保存"
+    },
+    {
+      "n": 24,
+      "name": "修改输入后状态变为有修改未保存",
+      "viewport": null,
+      "ok": true,
+      "detail": "有修改未保存"
+    },
+    {
+      "n": 25,
+      "name": "保存中：状态显示且按钮禁用，防重复提交",
+      "viewport": null,
+      "ok": true,
+      "detail": "保存中… disabled=true"
+    },
+    {
+      "n": 26,
+      "name": "保存成功：轻量成功反馈，状态回已保存",
+      "viewport": null,
+      "ok": true,
+      "detail": "已保存 / 保存成功 writes=1"
+    },
+    {
+      "n": 27,
+      "name": "保存失败：显示原因、可重试、输入不丢失",
+      "viewport": null,
+      "ok": true,
+      "detail": "保存失败 · 可重试 / 模拟保存失败，请重试（输入已保留，可重试） / SAP 3"
+    },
+    {
+      "n": 28,
+      "name": "失败后重试：恢复成功且日历同步",
+      "viewport": null,
+      "ok": true,
+      "detail": "已保存 / d4=43h少填"
+    },
+    {
+      "n": 29,
+      "name": "同请求 ID 重复提交：幂等只写一次",
+      "viewport": null,
+      "ok": true,
+      "detail": "writes 0->1 duplicate=true"
+    },
+    {
+      "n": 30,
+      "name": "保存后月度概览与其它视图同步",
+      "viewport": null,
+      "ok": true,
+      "detail": "gap 32->28 matrix=4"
+    },
+    {
+      "n": 31,
+      "name": "三个页签使用直白中文名",
+      "viewport": null,
+      "ok": true,
+      "detail": "按天填写 | 按项目填写 | 批量补齐"
+    },
+    {
+      "n": 32,
+      "name": "按项目：只显示已涉及项目、无大量空行",
+      "viewport": null,
+      "ok": true,
+      "detail": "project rows=3"
+    },
+    {
+      "n": 33,
+      "name": "项目列与表头 sticky，支持横向滚动",
+      "viewport": null,
+      "ok": true,
+      "detail": "th.pj=sticky th=sticky overflow=auto"
+    },
+    {
+      "n": 34,
+      "name": "单项目跨多天不同小时，行合计与格值一致",
+      "viewport": null,
+      "ok": true,
+      "detail": "d4=2 d7=5 sum=81 recalc=81"
+    },
+    {
+      "n": 35,
+      "name": "横填改动实时同步日历",
+      "viewport": null,
+      "ok": true,
+      "detail": "d4=48h已满"
+    },
+    {
+      "n": 36,
+      "name": "横填清零：该格归零、行合计重算",
+      "viewport": null,
+      "ok": true,
+      "detail": "before=82 after=74 recalc=74"
+    },
+    {
+      "n": 37,
+      "name": "横填格子可用键盘 Tab 逐格移动",
+      "viewport": null,
+      "ok": true,
+      "detail": "first=true next=true inputs=66"
+    },
+    {
+      "n": 38,
+      "name": "缺口清单排除周末与请假日",
+      "viewport": null,
+      "ok": true,
+      "detail": "rows=6 / 12/2周三6h2h|12/4周五0h8h|12/11周五4h4h|12/24周四0h8h|12/30周三6h2h|12/31周四0h8h"
+    },
+    {
+      "n": 39,
+      "name": "批量补齐页含预览入口，不直接写入",
+      "viewport": null,
+      "ok": true,
+      "detail": "button=yes writes=0"
+    },
+    {
+      "n": 40,
+      "name": "点预览：显示日期/项目/增量，且不写入",
+      "viewport": null,
+      "ok": true,
+      "detail": "预览 · 将补齐 6 天12/2 内部 +2h（6h → 8h）12/4 内部 +8h（0h → 8h）12/11 内部 +4h（4h → 8h）12/24 内部 +8h（0h → 8h）12/30 内部 +2h（6h "
+    },
+    {
+      "n": 41,
+      "name": "取消预览：不写入且预览区收起",
+      "viewport": null,
+      "ok": true,
+      "detail": "writes=0 disp=none"
+    },
+    {
+      "n": 42,
+      "name": "确认执行：缺口减少并给出结果反馈",
+      "viewport": null,
+      "ok": true,
+      "detail": "gap 32->0 writes=1"
+    },
+    {
+      "n": 43,
+      "name": "批量补齐后三视图同步",
+      "viewport": null,
+      "ok": true,
+      "detail": "missing=0 rows=3 gap=0 h"
+    },
+    {
+      "n": 44,
+      "name": "1440px 桌面：三栏、无横向溢出",
+      "viewport": 1440,
+      "ok": true,
+      "detail": "cols=252px 874px 250px mid=874 bodyW=1440"
+    },
+    {
+      "n": 45,
+      "name": "1280px 笔记本：日历不被挤窄",
+      "viewport": 1280,
+      "ok": true,
+      "detail": "mid=796 bodyW=1280"
+    },
+    {
+      "n": 46,
+      "name": "1024px 平板横屏：切为单列、日历优先",
+      "viewport": 1024,
+      "ok": true,
+      "detail": "cols=969px mid.order=1 bodyW=1009"
+    },
+    {
+      "n": 47,
+      "name": "768px 平板竖屏：概览两列、日历完整",
+      "viewport": 768,
+      "ok": true,
+      "detail": "cells=31 bodyW=753"
+    },
+    {
+      "n": 48,
+      "name": "390px 手机：无横向溢出、控件不丢",
+      "viewport": 390,
+      "ok": true,
+      "detail": "bodyW=375 tabs=3"
+    },
+    {
+      "n": 49,
+      "name": "页面自述沙盒边界，不写生产",
+      "viewport": null,
+      "ok": true,
+      "detail": "沙盒原型：示意数据，后端调用由页面内 mock 模块模拟（成功/失败/延迟/幂等），不连接任何线上系统、不写入生产、不改变部署或链接。"
+    },
+    {
+      "n": 50,
+      "name": "原型不含任何真实后端调用",
+      "viewport": null,
+      "ok": true,
+      "detail": "google.script.run=-1 script.google.com=-1"
+    },
+    {
+      "n": 51,
+      "name": "mock 后端只改本地示意数据",
+      "viewport": null,
+      "ok": true,
+      "detail": "{\"writes\":0,\"fail\":false,\"delay\":240,\"seen\":0}"
+    },
+    {
+      "n": 52,
+      "name": "横填改动后焦点保留、可继续 Tab（不整表重建）",
+      "viewport": null,
+      "ok": true,
+      "detail": "focus kept=true tab next=true"
+    },
+    {
+      "n": 53,
+      "name": "未手打 SPACE MATRIX 字样替代官方 Logo",
+      "viewport": null,
+      "ok": true,
+      "detail": "handTyped=0 logo=true"
+    }
+  ]
+}
