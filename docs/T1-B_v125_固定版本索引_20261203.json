@@ -1,0 +1,106 @@
+{
+  "tool": "T1-B v125 fixed-version index",
+  "generated_at_bj": "2026-12-03 19:00+08:00",
+  "generated_at_utc": "2026-12-03T11:00Z",
+  "generation": "v125",
+  "baseline_commit": "c8e6a41ed334a0b26b5e3a53620dc0a20809be92",
+  "shared_repo": "ritajin-tech/SMCN_ERP-T1B-audit-shared",
+  "branch": "main",
+  "url_change": "NONE",
+  "history_rewrite": "NONE",
+  "fixed_files_prior": [
+    {
+      "generation": "v124",
+      "path": "docs/T1-B_v124_系统大局梳理_第46代真承接_20261202.md",
+      "commit": "c8e6a41ed334a0b26b5e3a53620dc0a20809be92",
+      "sha256": "96f1a60165e91aa7070dceb2c268b23845e0ce978a362a5f1cea55e54150f0a8"
+    },
+    {
+      "generation": "v124",
+      "path": "docs/T1-B_v124_表AC_要求Tom系统大局还复_可就地编辑_20261202.md",
+      "commit": "c8e6a41ed334a0b26b5e3a53620dc0a20809be92",
+      "sha256": "836296851de6951f633ff7d2795f8823fe71442b27f68fe76866c84838588768"
+    },
+    {
+      "generation": "v124",
+      "path": "docs/T1-B_v124_闸门结论摘要_20261202.md",
+      "commit": "c8e6a41ed334a0b26b5e3a53620dc0a20809be92",
+      "sha256": "21472ca81978294c6309999be5638a0b00e659168a300334606e0498e3087901"
+    },
+    {
+      "generation": "V1-review",
+      "path": "docs/T1-B_工时填报改版_评审包forTom_20261202.html",
+      "commit": "3e4dbb086ed79c98f1eec02b16921bfd2841beea"
+    },
+    {
+      "generation": "V2-sandbox",
+      "path": "docs/Timesheet_V2_Visual_Prototype_20261202.html",
+      "commit": "5d79bc9661f2a9d8204917496c8dc6c734dccbcd",
+      "sha256": "e9b55d323f1600981a2eea9c6029ead1932261cc451ef204128d6554d6037401"
+    },
+    {
+      "generation": "V2-sandbox",
+      "path": "docs/Timesheet_V2_Change_Log_20261202.md",
+      "commit": "5d79bc9661f2a9d8204917496c8dc6c734dccbcd",
+      "sha256": "d2b4d3ac6f9e0e3ba804be65fff27c4367a0e2ec02629e3cc3b15e021fd9e6e5"
+    },
+    {
+      "generation": "V2-sandbox",
+      "path": "docs/Timesheet_V2_DryRun_20261202.json",
+      "commit": "5d79bc9661f2a9d8204917496c8dc6c734dccbcd",
+      "sha256": "87fca3b390fd052efe6cb6b19a200028483df02a534777a7c584ae02352623ad"
+    }
+  ],
+  "v125_publish_files": [
+    {
+      "source": "outputs/T1-B_v125_系统大局梳理_第47代真承接_20261203.md",
+      "target": "docs/T1-B_v125_系统大局梳理_第47代真承接_20261203.md",
+      "sha256": "a097f51590ab85aad37bc5cef000420e5245f7fc04842b90f0096a4d400f52d0"
+    },
+    {
+      "source": "outputs/T1-B_v125_表AD_要求Tom系统大局还复_可就地编辑_20261203.md",
+      "target": "docs/T1-B_v125_表AD_要求Tom系统大局还复_可就地编辑_20261203.md",
+      "sha256": "8ec5a39cdcf20ea10bb1c4cb9a08c846fef5b19dfc522c5d7932fbbb4f32901f"
+    },
+    {
+      "source": "outputs/T1-B_v125_闸门结论摘要_20261203.md",
+      "target": "docs/T1-B_v125_闸门结论摘要_20261203.md",
+      "sha256": "016b252695b536cfabab402b7db9ec231383e6d715e9b85ea98ec7e223695b6e"
+    }
+  ],
+  "controlled_local_evidence_not_published": [
+    {
+      "path": "outputs/T1-B_v125_闸门核查_20261203.json",
+      "reason": "含逐条失败实例与内部探针明细，仅本地受控留痕"
+    },
+    {
+      "path": "_tmp/gate_external_20261203_v125.json",
+      "reason": "外部注入含邮件辨伪与授权原文摘要，仅本地受控留痕"
+    },
+    {
+      "path": "outputs/T1-B_v125_回函正文_20261203.txt",
+      "reason": "回函正文为对外邮件留痕，非共享库发布件"
+    }
+  ],
+  "redlines": {
+    "link_change": false,
+    "new_deployment": false,
+    "delete_deployment": false,
+    "history_rewrite": false,
+    "column_width_change": false,
+    "verbatim_public_transcript": false
+  },
+  "verification": {
+    "method": "sha256逐文件比对 + 双硬闸0命中 + 本地与远端HEAD双读",
+    "status": "PENDING_PUBLISH",
+    "publish_commit": null,
+    "transcript_guard": "PASS (patterns=19 files=3 hits=0) + reply PASS (hits=0)",
+    "boundary_check": "PASS__NO_PERSONNEL_DETAIL (secrets=12 files=3 hits=0) + reply PASS"
+  },
+  "delivery": {
+    "status": "PENDING_SEND",
+    "to": "1252293966@qq.com",
+    "cc": "332721759@qq.com",
+    "channel": "ReplyMessage 真线程"
+  }
+}
