@@ -1,0 +1,99 @@
+{
+  "tool": "T1-B v128 fixed-version index",
+  "generated_at_bj": "2026-12-04 10:00+08:00",
+  "generated_at_utc": "2026-12-04T02:00Z",
+  "generation": "v128",
+  "branch": "main",
+  "shared_repo": "ritajin-tech/SMCN_ERP-T1B-audit-shared",
+  "baseline_commit": "18a1425c1c10e5094fafcf506cb0b3f5ba07f225",
+  "url_change": "NONE",
+  "history_rewrite": "NONE",
+  "fixed_files_prior": [
+    {
+      "generation": "v124",
+      "commit": "c8e6a41ed334a0b26b5e3a53620dc0a20809be92",
+      "path": "docs/T1-B_v124_系统大局梳理_第46代真承接_20261202.md"
+    },
+    {
+      "generation": "V1-review",
+      "commit": "3e4dbb086ed79c98f1eec02b16921bfd2841beea",
+      "path": "docs/T1-B_工时填报改版_评审包forTom_20261202.html"
+    },
+    {
+      "generation": "V2-sandbox",
+      "commit": "5d79bc9661f2a9d8204917496c8dc6c734dccbcd",
+      "path": "docs/Timesheet_V2_Visual_Prototype_20261202.html",
+      "sha256": "e9b55d323f1600981a2eea9c6029ead1932261cc451ef204128d6554d6037401"
+    },
+    {
+      "generation": "plan",
+      "commit": "80a7e73480de2d8fcb21e206bac841a7e05812a5",
+      "path": "docs/工时填报_新旧视图并行试运行方案_请Tom评审_20261203.md",
+      "sha256": "8c7fc1221e09b9d073e0046598602188cb51bec0b304b0ede7728ace0631373d"
+    },
+    {
+      "generation": "v126",
+      "commit": "d42ef4dc10bf797f24604b986cfc0229a766355a",
+      "path": "docs/T1-B_v126_系统大局梳理_第48代真承接_20261203.md"
+    },
+    {
+      "generation": "v127",
+      "commit": "18a1425c1c10e5094fafcf506cb0b3f5ba07f225",
+      "path": "docs/T1-B_v127_系统大局梳理_第49代真承接_20261204.md"
+    }
+  ],
+  "v128_publish_files": [
+    {
+      "source": "outputs/T1-B_v128_系统大局梳理_第50代真承接_20261204.md",
+      "target": "docs/T1-B_v128_系统大局梳理_第50代真承接_20261204.md",
+      "sha256": "6e2eb56c69e5fbef4856d31c4cb41596002c63aff4735e77f8ff4a03c21437f2"
+    },
+    {
+      "source": "outputs/T1-B_v128_表AG_要求Tom系统大局还复_可就地编辑_20261204.md",
+      "target": "docs/T1-B_v128_表AG_要求Tom系统大局还复_可就地编辑_20261204.md",
+      "sha256": "4aeebfd52aaad2f662b81d4e618de08cd24b5713356fe1bf15a46094cf5d28cd"
+    },
+    {
+      "source": "outputs/T1-B_v128_闸门结论摘要_20261204.md",
+      "target": "docs/T1-B_v128_闸门结论摘要_20261204.md",
+      "sha256": "18f63f9d25ea5ddaac39980827d4c4782de87d020bdfd6466ac5e794e4db041a"
+    }
+  ],
+  "controlled_local_evidence_not_published": [
+    {
+      "path": "outputs/T1-B_v128_闸门核查_20261204.json",
+      "reason": "含逐条探针与失败实例明细，仅本地受控留痕"
+    },
+    {
+      "path": "_tmp/gate_external_20261204_v128.json",
+      "reason": "外部注入含邮件辨伪内容，仅本地受控留痕"
+    },
+    {
+      "path": "outputs/T1-B_v128_回函正文_20261204.txt",
+      "reason": "回函正文为对外邮件留痕，非共享库发布件"
+    }
+  ],
+  "redlines": {
+    "link_change": false,
+    "new_deployment": false,
+    "delete_deployment": false,
+    "history_rewrite": false,
+    "column_width_change": false,
+    "verbatim_public_transcript": false,
+    "production_write": false
+  },
+  "verification": {
+    "method": "sha256逐文件比对 + 双硬闸0命中 + 本地与远端HEAD双读",
+    "status": "PENDING_PUBLISH",
+    "publish_commit": null,
+    "transcript_guard": "PASS (patterns=19 files=3 hits=0) + reply PASS (hits=0)",
+    "boundary_check": "PASS__NO_PERSONNEL_DETAIL (secrets=12 files=3 hits=0) + reply PASS",
+    "gate": "OPEN_NEXT_VERSION T1/T2/T5 trigger, T3/T4 clear"
+  },
+  "delivery": {
+    "status": "PENDING_SEND",
+    "to": "1252293966@qq.com",
+    "cc": "332721759@qq.com",
+    "channel": "ReplyMessage 真线程"
+  }
+}
