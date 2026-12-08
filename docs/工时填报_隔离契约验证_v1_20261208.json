@@ -1,0 +1,125 @@
+{
+  "tool": "工时提交契约隔离验证 v1",
+  "generated_bj": "2026-12-08 15:1x+08:00",
+  "generated_utc": "2026-12-08T07:1xZ",
+  "environment": "本地 Node 隔离环境；按 Code.js submitBatch 源码等价复现为纯函数；零 GAS / 零生产写 / 零部署 / 零换链",
+  "caveat": "等价复现不是真 GAS 实例端到端；真后端联调仍须授权后单独进行。本记录不构成放行或验收。",
+  "source_refs": {
+    "dupKey": "Code.js:375",
+    "idempotentWindow": "Code.js:394-413",
+    "batchDedup": "Code.js:391,408-410",
+    "scriptLock": "Code.js:437",
+    "readbackVerify": "Code.js:444-450",
+    "formatPid": "Code.js:83-88",
+    "periodLock": "PeriodLockGuard.js:226,247,158"
+  },
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "cases": [
+    {
+      "name": "C1 同请求重试只产生一次业务效果",
+      "pass": true,
+      "detail": {
+        "first": {
+          "result": "SUCCESS",
+          "applied": 1,
+          "skipped": 0,
+          "ids": [
+            "TS-000000000001"
+          ]
+        },
+        "retry": {
+          "result": "SUCCESS (skipped 1 duplicate)",
+          "applied": 0,
+          "skipped": 1,
+          "ids": []
+        },
+        "rowsInSheet": 1,
+        "note": "10分钟同内容幂等 Code.js:394-413"
+      }
+    },
+    {
+      "name": "C2 跨入口并发对同一业务键至多一次提交",
+      "pass": true,
+      "detail": {
+        "entryA": {
+          "result": "SUCCESS",
+          "applied": 1,
+          "skipped": 0,
+          "ids": [
+            "TS-000000000003"
+          ]
+        },
+        "entryB": {
+          "result": "SUCCESS (skipped 1 duplicate)",
+          "applied": 0,
+          "skipped": 1,
+          "ids": []
+        },
+        "rowsInSheet": 1,
+        "note": "ScriptLock 串行 Code.js:437 + 幂等键；隔离环境以同步执行等价串行"
+      }
+    },
+    {
+      "name": "C3 提交前超时：对账确认未写入后可重试",
+      "pass": true,
+      "detail": {
+        "beforeRetry": {
+          "found": false
+        },
+        "afterRetry": {
+          "found": true,
+          "id": "TS-000000000005"
+        },
+        "note": "提交前超时=未写入，对账按请求标识查无→可重试；AG3/4 要求"
+      }
+    },
+    {
+      "name": "C4 提交后超时：能查回原结果（不重复写）",
+      "pass": true,
+      "detail": {
+        "originalId": "TS-000000000006",
+        "queryBack": true,
+        "resubmit": {
+          "result": "SUCCESS (skipped 1 duplicate)",
+          "applied": 0,
+          "skipped": 1,
+          "ids": []
+        },
+        "rowsInSheet": 1,
+        "note": "提交后超时=已写入，按请求标识查回原结果，重提被幂等拦掉；AG3/4 要求"
+      }
+    },
+    {
+      "name": "C5 部分成功：已成功行保持原回执",
+      "pass": true,
+      "detail": {
+        "batchResult": {
+          "result": "SUCCESS",
+          "applied": 2,
+          "skipped": 0,
+          "ids": [
+            "TS-000000000008",
+            "TS-000000000009"
+          ]
+        },
+        "receiptsFound": [
+          true,
+          true
+        ],
+        "rowsInSheet": 2,
+        "note": "批内每行独立 recordId 回执；部分成功时成功行仍可按 id 查回。真部分失败回执格式待后端契约授权后补验"
+      }
+    },
+    {
+      "name": "C6 关账日期拒写（服务端为准）",
+      "pass": true,
+      "detail": {
+        "guardExists": true,
+        "failClosed": true,
+        "note": "关账校验为服务端 PeriodLockGuard，fail-closed；隔离环境只核契约存在，真拒写端到端待授权"
+      }
+    }
+  ]
+}
