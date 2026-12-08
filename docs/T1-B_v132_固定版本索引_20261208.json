@@ -1,0 +1,78 @@
+{
+  "tool": "T1-B v132 fixed-version index",
+  "generated_at_bj": "2026-12-08 23:27:00+08:00",
+  "generated_at_utc": "2026-12-08T15:27:00Z",
+  "generation": "v132",
+  "generation_no": 53,
+  "branch": "main",
+  "shared_repo": "ritajin-tech/SMCN_ERP-T1B-audit-shared",
+  "baseline_commit": "c4972d40eb7d6e501b449b772ac2e27c47a2172c",
+  "url_change": "NONE",
+  "history_rewrite": "NONE",
+  "gate_verdict": "OPEN_NEXT_VERSION",
+  "v132_publish_files": [
+    {
+      "source": "outputs/T1-B_v132_系统大局梳理_第53代真承接_20261208.md",
+      "target": "docs/T1-B_v132_系统大局梳理_第53代真承接_20261208.md",
+      "sha256": "2942be5470aac7831046aedc7cbe90cf8e648efdab363c44f95de445382504d6"
+    },
+    {
+      "source": "outputs/T1-B_v132_表AK_要求Tom系统大局还复_可就地编辑_20261208.md",
+      "target": "docs/T1-B_v132_表AK_要求Tom系统大局还复_可就地编辑_20261208.md",
+      "sha256": "9781381a05d2cad9a04aeee7d3cc06b1dc7b3fbf5ff1aaf639fe5eaacb160318"
+    },
+    {
+      "source": "outputs/T1-B_v132_闸门结论摘要_20261208.md",
+      "target": "docs/T1-B_v132_闸门结论摘要_20261208.md",
+      "sha256": "406d103966b22b10e00112fec353cec50f829618a42c970c7f4da6aac5360394"
+    },
+    {
+      "source": "outputs/T1-B_v132_固定版本索引_20261208.json",
+      "target": "docs/T1-B_v132_固定版本索引_20261208.json",
+      "sha256": "SELF_REFERENCE_EXCLUDED"
+    }
+  ],
+  "tom_aj13_fixed_v131_index": {
+    "commit": "c4972d40eb7d6e501b449b772ac2e27c47a2172c",
+    "note": "回应 Tom AJ13『固定版 AJ 原文及四件索引』，以下哈希为共享库 c4972d4 实际发布版，非本地可变副本",
+    "files": [
+      {"path": "docs/T1-B_v131_系统大局梳理_第52代真承接_20261208.md", "sha256": "9895bcbc944aed9c98b5147cbf76cbcaa209da81e9d141c893cf82e1513d0293"},
+      {"path": "docs/T1-B_v131_表AJ_要求Tom系统大局还复_可就地编辑_20261208.md", "sha256": "8f341d301ee8931a768cb6c79c30b9c22da9000c0e8f4e51f644d272ae055245"},
+      {"path": "docs/T1-B_v131_闸门结论摘要_20261208.md", "sha256": "3921344536cc1dc11b019c565ecae340ca9b1e0b09d3417f4fd72ada0b2846c4"},
+      {"path": "docs/T1-B_v131_固定版本索引_20261208.json", "sha256": "SELF_REFERENCE_EXCLUDED"}
+    ]
+  },
+  "controlled_local_evidence_not_published": [
+    {"path": "outputs/T1-B_v132_闸门核查_20261208.json", "reason": "含逐条探针与失败实例明细，仅本地受控留痕"},
+    {"path": "_tmp/gate_external_20261208_v132.json", "reason": "外部注入含邮件辨伪内容，仅本地受控留痕"},
+    {"path": "outputs/T1-B_v132_回函正文_20261208.txt", "reason": "回函正文为对外邮件留痕，非共享库发布件"}
+  ],
+  "fixed_evidence_referenced": [
+    {"path": "outputs/timesheet_v2_integration/v224_source_diff_dupkey_20261208.txt", "sha256": "a77cc3880558f340ca90688975efa50a2d89496f37a627e4b7fceebba01c22c6", "tom_item": "AJ3 固定版本源码差异"},
+    {"path": "outputs/timesheet_v2_integration/v131_dedup_redacted_checklist_20261208.json", "sha256": "3d39fc0150cdc9c18f41d447bff68dc754d1d682530645e5bd191638ace8daba", "tom_item": "AJ5 脱敏差分核验清单"},
+    {"path": "outputs/timesheet_v2_integration/idempotent_key_verify_20261208.json", "sha256": "2186a5a9e58f0337f8121d0d10c97dec3cfdc82362c854d400445fcbc76fe1c4", "tom_item": "AJ7 13 项隔离断言"},
+    {"path": "outputs/timesheet_v2_integration/deploy_redline_v224_20261208.json", "sha256": "159c7a302b55b79c7e47771686fb4cc03682d31e2f7b2644aa35dcccd4b5070e", "tom_item": "AJ7 部署前后清单"},
+    {"path": "shared commit 47ff095", "sha256": "N/A (git commit)", "tom_item": "AJ14 字段映射六要素+隔离契约6/6 权威固定提交"}
+  ],
+  "disclosed_discrepancy": {
+    "item": "v131 本地副本与共享库固定版哈希差异",
+    "local_sha256": "612db6a044031c9df810c7b296a4d2a7cd4c95f1bbd5ac0a17d8508bae6f0b8c",
+    "published_sha256": "9895bcbc944aed9c98b5147cbf76cbcaa209da81e9d141c893cf82e1513d0293",
+    "root_cause": "上一代逐字闸命中后 Edit 本地副本未同步回发布版；共享库 c4972d4 发布版自分检出固定未动",
+    "resolution": "以共享库固定版为唯一真相源；不改历史、不重写已发布件、不换链；本代系统大局 §7 已如实披露",
+    "tom_item": "AJ13"
+  },
+  "history_fixed_commits": [
+    {"generation": "v124", "commit": "c8e6a41"},
+    {"generation": "V2-sandbox", "commit": "5d79bc9"},
+    {"generation": "plan", "commit": "80a7e73"},
+    {"generation": "v125", "commit": "15fec9f"},
+    {"generation": "v126", "commit": "d42ef4d"},
+    {"generation": "v127", "commit": "18a1425"},
+    {"generation": "v128", "commit": "9edcf04"},
+    {"generation": "v129", "commit": "e559081"},
+    {"generation": "tech-evidence-v1", "commit": "47ff095"},
+    {"generation": "v131", "commit": "c4972d4"}
+  ],
+  "redlines": "origin URL 逐字不变；零新建/删除部署；零换链；只追加 commit 不改历史；公开库发布件全部脱敏"
+}
