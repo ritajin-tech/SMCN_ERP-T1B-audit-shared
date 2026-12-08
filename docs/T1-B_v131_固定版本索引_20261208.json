@@ -1,0 +1,89 @@
+{
+  "tool": "T1-B v131 fixed-version index",
+  "generated_at_bj": "2026-12-08 21:46:48+08:00",
+  "generated_at_utc": "2026-12-08T13:46:48Z",
+  "generation": "v131",
+  "generation_no": 52,
+  "branch": "main",
+  "shared_repo": "ritajin-tech/SMCN_ERP-T1B-audit-shared",
+  "baseline_commit": "47ff09535988522706dae53a9e995f2720321ce5",
+  "url_change": "NONE",
+  "history_rewrite": "NONE",
+  "gate_verdict": "OPEN_NEXT_VERSION",
+  "v131_publish_files": [
+    {
+      "source": "outputs/T1-B_v131_系统大局梳理_第52代真承接_20261208.md",
+      "target": "docs/T1-B_v131_系统大局梳理_第52代真承接_20261208.md",
+      "sha256": "9895bcbc944aed9c98b5147cbf76cbcaa209da81e9d141c893cf82e1513d0293"
+    },
+    {
+      "source": "outputs/T1-B_v131_表AJ_要求Tom系统大局还复_可就地编辑_20261208.md",
+      "target": "docs/T1-B_v131_表AJ_要求Tom系统大局还复_可就地编辑_20261208.md",
+      "sha256": "8f341d301ee8931a768cb6c79c30b9c22da9000c0e8f4e51f644d272ae055245"
+    },
+    {
+      "source": "outputs/T1-B_v131_闸门结论摘要_20261208.md",
+      "target": "docs/T1-B_v131_闸门结论摘要_20261208.md",
+      "sha256": "3921344536cc1dc11b019c565ecae340ca9b1e0b09d3417f4fd72ada0b2846c4"
+    },
+    {
+      "source": "outputs/T1-B_v131_固定版本索引_20261208.json",
+      "target": "docs/T1-B_v131_固定版本索引_20261208.json",
+      "sha256": "SELF_REFERENCE_EXCLUDED"
+    }
+  ],
+  "controlled_local_evidence_not_published": [
+    {
+      "path": "outputs/T1-B_v131_闸门核查_20261208.json",
+      "reason": "含逐条探针与失败实例明细，仅本地受控留痕"
+    },
+    {
+      "path": "_tmp/gate_external_20261208_v131.json",
+      "reason": "外部注入含邮件辨伪内容，仅本地受控留痕"
+    },
+    {
+      "path": "outputs/T1-B_v131_回函正文_20261208.txt",
+      "reason": "回函正文为对外邮件留痕，非共享库发布件"
+    },
+    {
+      "path": "outputs/timesheet_v2_integration/v131_dedup_redacted_checklist_20261208.json",
+      "reason": "脱敏核验清单含假名映射与业务字段，按 Tom AI5-AI6 要求人员明细留受控渠道，仅邮件引用路径不入公开库"
+    },
+    {
+      "path": "outputs/timesheet_v2_integration/v224_source_diff_dupkey_20261208.txt",
+      "reason": "源码差异件按 Tom AI3 要求固定版本提供，正文已含核心 diff 摘录，全文受控"
+    }
+  ],
+  "fixed_evidence_referenced": [
+    {
+      "path": "outputs/timesheet_v2_integration/v224_source_diff_dupkey_20261208.txt",
+      "sha256": "f9171b7f15e3d5d566bd102035e862541e39b9db819c4271582d8cc5e7f9bd95",
+      "tom_item": "AI1-AI4 固定版本源码差异"
+    },
+    {
+      "path": "outputs/timesheet_v2_integration/v131_dedup_redacted_checklist_20261208.json",
+      "sha256": "3d39fc0150cdc9c18f41d447bff68dc754d1d682530645e5bd191638ace8daba",
+      "tom_item": "AI5-AI6 脱敏差分核验清单"
+    },
+    {
+      "path": "outputs/timesheet_v2_integration/idempotent_key_verify_20261208.json",
+      "tom_item": "AI7 13 项隔离断言"
+    },
+    {
+      "path": "outputs/timesheet_v2_integration/deploy_redline_v224_20261208.json",
+      "tom_item": "AI7-AI9 部署前后清单"
+    }
+  ],
+  "history_fixed_commits": [
+    {"generation": "v124", "commit": "c8e6a41"},
+    {"generation": "V2-sandbox", "commit": "5d79bc9"},
+    {"generation": "plan", "commit": "80a7e73"},
+    {"generation": "v125", "commit": "15fec9f"},
+    {"generation": "v126", "commit": "d42ef4d"},
+    {"generation": "v127", "commit": "18a1425"},
+    {"generation": "v128", "commit": "9edcf04"},
+    {"generation": "v129", "commit": "e559081"},
+    {"generation": "tech-evidence-v1", "commit": "47ff095"}
+  ],
+  "redlines": "origin URL 逐字不变；零新建/删除部署；零换链；只追加 commit 不改历史；公开库发布件全部脱敏"
+}
