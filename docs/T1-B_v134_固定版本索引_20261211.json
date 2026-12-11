@@ -1,0 +1,84 @@
+{
+  "tool": "T1-B v134 fixed-version index",
+  "generated_at_bj": "2026-12-11 20:10:00+08:00",
+  "generated_at_utc": "2026-12-11T12:10:00Z",
+  "generation": "v134",
+  "generation_no": 54,
+  "branch": "main",
+  "shared_repo": "ritajin-tech/SMCN_ERP-T1B-audit-shared",
+  "baseline_commit": "ad76b088a32edb9670d43a49949d5fc71cec4d1a",
+  "url_change": "NONE",
+  "history_rewrite": "NONE",
+  "gate_verdict": "OPEN_NEXT_VERSION",
+  "tom_trigger": {
+    "message_id": "msg_VPTe-qjz0_f8wttmYE1jUSgGEkaeAKVLxT9H6xzWQnw7yQ",
+    "created_utc": "2026-12-10T07:37:55Z",
+    "created_bj": "2026-12-10 15:37:55+08:00",
+    "subject": "回复：【生产表】专题盘点与表复核",
+    "content": "AL1-AL15 逐条复核 v133 专题盘点与表 AL，零放行",
+    "genuine": true
+  },
+  "v134_publish_files": [
+    {
+      "source": "outputs/T1-B_v134_系统大局梳理_第54代真承接_20261211.md",
+      "target": "docs/T1-B_v134_系统大局梳理_第54代真承接_20261211.md",
+      "sha256": "84737550e0c9597be17a60a1d4dcd82907b2186e88c74546b2313b04e8e2a827"
+    },
+    {
+      "source": "outputs/T1-B_v134_表AM_要求Tom系统大局还复_可就地编辑_20261211.md",
+      "target": "docs/T1-B_v134_表AM_要求Tom系统大局还复_可就地编辑_20261211.md",
+      "sha256": "6dc27c30b3598b322ca3c8ff4a3532d483e5282bc0e33a34754201c8db46c600"
+    },
+    {
+      "source": "outputs/T1-B_v134_闸门结论摘要_20261211.md",
+      "target": "docs/T1-B_v134_闸门结论摘要_20261211.md",
+      "sha256": "4bfa806bc286714a6c0410184c56127ec7ba63d4fbedc71290a24c58478cfa90"
+    },
+    {
+      "source": "outputs/T1-B_v134_固定版本索引_20261211.json",
+      "target": "docs/T1-B_v134_固定版本索引_20261211.json",
+      "sha256": "SELF_REFERENCE_EXCLUDED"
+    }
+  ],
+  "v133_backfill_files": [
+    {
+      "source": "outputs/T1-B_v133_工时表专题完整盘点_更新变化_bug_待修_20261209.md",
+      "target": "docs/T1-B_v133_工时表专题完整盘点_更新变化_bug_待修_20261209.md",
+      "sha256": "6e5d6e88bee7b58b7829a840de9d6a7069f4f686fa9fd441f6f719df56d437f2",
+      "note": "Tom 开场要求补的两份存档件之一；v133 当时未单独发布，本代补发"
+    },
+    {
+      "source": "outputs/T1-B_v133_表AL_工时表盘点复核_可就地编辑_20261209.md",
+      "target": "docs/T1-B_v133_表AL_工时表盘点复核_可就地编辑_20261209.md",
+      "sha256": "59f7ba92badc7ad43acbfa78703559c3da052749fcac81a29792ee8f0edce869",
+      "note": "存档件之二；本代补发"
+    }
+  ],
+  "controlled_not_published": [
+    {
+      "path": "outputs/T1-B_v134_对账附表_69格与12组_20261211.json",
+      "sha256": "67e55ac432e2bcc99ed183c719dd9fd64813eef787531581bced2f137906c221",
+      "reason": "含真实姓名、项目号、逐行行号，仅真线程受控提供，公开库不发布",
+      "redacted_public_version": "三份发布件已用假名 P01-P03，无人员明细"
+    },
+    {
+      "path": "_tmp/t1b_v134_controlled/",
+      "reason": "受控原件（含真实人名）与假名映射，仅本地，禁止入公开库"
+    }
+  ],
+  "fixed_commit_refs": {
+    "field_mapping_and_isolation_contract": {
+      "commit": "47ff09535988522706dae53a9e995f2720321ce5",
+      "note": "AL14 字段映射六要素与隔离契约 6/6 固定提交，not a release，零生产写"
+    },
+    "v132_prior": {
+      "commit": "ad76b088a32edb9670d43a49949d5fc71cec4d1a",
+      "note": "v132 第53代基线，本代父提交"
+    }
+  },
+  "hard_gates": {
+    "verbatim_transcript_guard": {"verdict": "PASS", "report": "outputs/T1-B_v134_逐字转录硬闸_20261211.json"},
+    "public_boundary_check": {"verdict": "PASS__NO_PERSONNEL_DETAIL", "report": "outputs/T1-B_v134_公开库边界硬闸_20261211.json"}
+  },
+  "boundary": "公开发布件均为脱敏版（假名 P01-P03、无项目号、无逐行行号、无真实姓名）；真实明细仅受控渠道。事故安全 OPEN、生产 HOLD/NO-GO、阶段一 PASS 暂缓；本代不构成验收或放行。零生产写、零部署、零换链。"
+}
